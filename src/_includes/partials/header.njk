@@ -1,0 +1,17 @@
+<header class="site-head">
+  <div class="wrap bar">
+    <a class="brand" href="{{ '/' | u }}">
+      <img src="{{ 'logo-righi.png' | img }}" alt="" width="56" height="56">
+      <span><b>{{ site.nome }}</b><small>{{ site.citta }} · Orientamento {{ site.anno_orientamento }}</small></span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu"><span aria-hidden="true"></span>Menu</button>
+    <nav id="menu" aria-label="Menu principale">
+      <ul>
+      {%- for m in menu %}
+        {%- set attivo = page.url == m.url or (m.url != "/" and page.url.startsWith(m.url)) %}
+        <li><a href="{{ m.url | u }}"{% if attivo %} aria-current="page"{% endif %}>{{ m.titolo }}</a></li>
+      {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</header>

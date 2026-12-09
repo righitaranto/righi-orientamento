@@ -1,0 +1,111 @@
+# Quadri orari: ore settimanali per anno.
+# Ogni riga è [materia, ore 1° anno, ore 2° anno, ...]. Usa 0 se la materia non c'è in quell'anno.
+
+# Istituto tecnico, primo biennio (DM 29/2026): area generale, uguale per tutti i tecnici
+generale:
+  - [Lingua italiana, 4, 4]
+  - [Lingua inglese, 3, 3]
+  - [Matematica, 4, 4]
+  - [Storia, 2, 2]
+  - [Geografia, 1, 0]
+  - [Diritto ed economia, 2, 2]
+  - [Scienze motorie e sportive, 2, 2]
+  - [Religione o attività alternative, 1, 1]
+
+# Istituto tecnico: area di indirizzo del biennio e materie del triennio.
+# La chiave (mecc, ener, elet, info, tras) è il valore di "piano.quadro" nei file degli indirizzi.
+# "biennio_come" riusa il biennio di un altro quadro.
+tecnici:
+  mecc:
+    biennio:
+      - ["Scienze sperimentali (fisica, chimica, biologia, scienze della Terra)", 4, 5]
+      - [Tecnologie dell'informazione e della comunicazione, 3, 0]
+      - [Tecnologie e tecniche di rappresentazione grafica, 0, 3]
+      - [Fondamenti di meccanica ed elementi di disegno, 2, 2]
+      - [Tecnologie dei materiali, 2, 0]
+      - [Elementi di elettrotecnica ed elettronica per la meccatronica, 0, 2]
+      - [Quota a disposizione della scuola, 2, 2]
+    titolo_triennio: Materie di indirizzo del triennio
+    triennio:
+      - Meccanica, meccatronica e robotica industriale
+      - Tecniche di produzione e digitalizzazione del processo
+      - Organizzazione e manutenzione dei processi e dei sistemi produttivi
+      - Disegno, modellazione 3D e prototipazione
+  ener:
+    biennio_come: mecc
+    titolo_triennio: Argomenti del triennio (articolazione Energia)
+    triennio:
+      - Impianti e sistemi per l'energia
+      - Macchine e impianti termici
+      - Efficienza energetica e fonti rinnovabili
+      - Disegno, modellazione 3D e prototipazione
+  elet:
+    biennio:
+      - ["Scienze sperimentali (fisica, chimica, biologia, scienze della Terra)", 4, 5]
+      - [Tecnologie dell'informazione e della comunicazione, 3, 0]
+      - [Tecnologie e tecniche di rappresentazione grafica, 0, 3]
+      - [Fondamenti di elettrotecnica ed elettronica, 4, 4]
+      - [Quota a disposizione della scuola, 2, 2]
+    titolo_triennio: Materie di indirizzo del triennio
+    triennio:
+      - Elettrotecnica ed elettronica
+      - Sistemi automatici
+      - Tecnologie e progettazione
+      - Complementi di matematica
+  info:
+    biennio:
+      - ["Scienze sperimentali (fisica, chimica, biologia, scienze della Terra)", 4, 5]
+      - [Tecnologie e tecniche di rappresentazione grafica, 3, 3]
+      - [Informatica e reti di comunicazione, 4, 4]
+      - [Quota a disposizione della scuola, 2, 2]
+    titolo_triennio: Materie di indirizzo del triennio
+    triennio:
+      - Informatica
+      - Sistemi e reti
+      - Tecnologie e progettazione di sistemi informatici e di telecomunicazioni
+      - Telecomunicazioni
+  tras:
+    biennio:
+      - ["Scienze sperimentali (fisica, chimica, biologia, scienze della Terra)", 4, 5]
+      - [Tecnologie dell'informazione e della comunicazione, 3, 0]
+      - [Tecnologie e tecniche di rappresentazione grafica, 0, 3]
+      - [Scienze e tecnologie dei trasporti, 4, 4]
+      - [Quota a disposizione della scuola, 2, 2]
+    titolo_triennio: Argomenti del triennio
+    # il triennio è indicato in "piano.temi" di ciascun indirizzo aeronautico
+
+# Licei: quadro orario dal 1° al 5° anno.
+# "caratterizzanti" sono le materie evidenziate nella tabella.
+licei:
+  sport:
+    fonte: Quadro orario nazionale del liceo scientifico a indirizzo sportivo (DPR 52/2013).
+    caratterizzanti: [Diritto ed economia dello sport, Scienze motorie e sportive, Discipline sportive]
+    materie:
+      - [Lingua e letteratura italiana, 4, 4, 4, 4, 4]
+      - [Lingua e cultura inglese, 3, 3, 3, 3, 3]
+      - [Storia e geografia, 3, 3, 0, 0, 0]
+      - [Storia, 0, 0, 2, 2, 2]
+      - [Filosofia, 0, 0, 2, 2, 2]
+      - [Matematica, 5, 5, 4, 4, 4]
+      - [Fisica, 2, 2, 3, 3, 3]
+      - [Scienze naturali, 3, 3, 3, 3, 3]
+      - [Diritto ed economia dello sport, 0, 0, 3, 3, 3]
+      - [Scienze motorie e sportive, 3, 3, 3, 3, 3]
+      - [Discipline sportive, 3, 3, 2, 2, 2]
+      - [Religione o attività alternative, 1, 1, 1, 1, 1]
+  lsa:
+    fonte: Quadro orario nazionale del liceo scientifico opzione scienze applicate.
+    caratterizzanti: [Informatica, Scienze naturali, Fisica, Matematica]
+    materie:
+      - [Lingua e letteratura italiana, 4, 4, 4, 4, 4]
+      - [Lingua e cultura inglese, 3, 3, 3, 3, 3]
+      - [Storia e geografia, 3, 3, 0, 0, 0]
+      - [Storia, 0, 0, 2, 2, 2]
+      - [Filosofia, 0, 0, 2, 2, 2]
+      - [Matematica, 5, 4, 4, 4, 4]
+      - [Informatica, 2, 2, 2, 2, 2]
+      - [Fisica, 2, 2, 3, 3, 3]
+      - [Scienze naturali, 3, 4, 5, 5, 5]
+      - [Disegno e storia dell'arte, 2, 2, 2, 2, 2]
+      - [Scienze motorie e sportive, 2, 2, 2, 2, 2]
+      - [Religione o attività alternative, 1, 1, 1, 1, 1]

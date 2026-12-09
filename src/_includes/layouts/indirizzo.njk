@@ -1,0 +1,94 @@
+---
+layout: layouts/base.njk
+---
+{% from "macros.njk" import pill, piano as pianoStudi with context %}
+{% from "icone.njk" import icona as svgIcona %}
+{%- set tutti = collections.indirizzi -%}
+{%- set prev = tutti | getPreviousCollectionItem(page) or tutti | last -%}
+{%- set next = tutti | getNextCollectionItem(page) or tutti | first -%}
+{%- set G = gruppi[gruppo] -%}
+
+<div class="band ind-top" style="--gc:{{ G.colore }}">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Percorso"><a href="{{ '/' | u }}">Home</a> › <a href="{{ '/indirizzi/' | u }}">Indirizzi</a> › <span>{{ breve }}</span></nav>
+    <div class="ind-hero">
+      <div class="gallery" data-gallery>
+        <div class="strip">
+          {%- for f in foto %}<figure><img src="{{ f | img }}" alt="{{ titolo }}, foto {{ loop.index }}"{% if not loop.first %} loading="lazy"{% endif %}></figure>{% endfor %}
+          {%- if icona %}<figure class="art">{{ svgIcona(icona) }}</figure>{% endif %}
+        </div>
+        {%- set nfoto = foto.length + (1 if icona else 0) %}
+        {%- if nfoto > 1 %}
+        <div class="gnav"><button data-g="-1" aria-label="Foto precedente">‹</button><i data-gcount>1 / {{ nfoto }}</i><button data-g="1" aria-label="Foto successiva">›</button></div>
+        {%- endif %}
+      </div>
+      <div class="ind-intro">
+        <div class="pills">{{ pill(gruppo) }}{% if etichetta %} <span class="pill" style="background:var(--yel);color:#14142b">{{ etichetta }}</span>{% endif %}</div>
+        <h1>{{ titolo }}</h1>
+        <p class="hook">{{ slogan }}</p>
+        <div class="tags">{% for t in tag %}<span>{{ t }}</span>{% endfor %}</div>
+        <div class="cta">
+          {%- if video %}<a class="btn y" href="{{ video }}" target="_blank" rel="noopener">▶ Guarda il video</a>{% endif %}
+          <a class="btn" href="{{ '/quiz/' | u }}">Fai il quiz</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav class="subnav" aria-label="Sezioni della pagina">
+  <div class="wrap"><a href="#in-breve">In breve</a><a href="#cosa-imparerai">Cosa imparerai</a><a href="#profilo">Profilo d'uscita</a><a href="#piano">Piano di studi</a>{% if video %}<a href="#video">Video</a>{% endif %}</div>
+</nav>
+
+<div class="band">
+  <div class="wrap ind-body">
+    <section id="in-breve" class="prose">
+      <h2>In breve</h2>
+      {{ content | safe }}
+      {%- if partner %}<div class="facts"><b>In collaborazione con:</b> {{ partner }}</div>{% endif %}
+    </section>
+
+    <section id="cosa-imparerai">
+      <h2>Cosa imparerai</h2>
+      <ol class="list">{% for x in impari %}<li><b class="n" aria-hidden="true">{{ loop.index }}</b><span>{{ x | md | safe }}</span></li>{% endfor %}</ol>
+    </section>
+
+    <section id="profilo">
+      <h2>Profilo d'uscita</h2>
+      <p>Alla fine del percorso…</p>
+      <div class="prof">
+        <div class="box"><h3><i style="background:#0000ff" aria-hidden="true">✓</i>Cosa saprai fare</h3><ul>{% for x in profilo.saprai %}<li>{{ x | md | safe }}</li>{% endfor %}</ul></div>
+        <div class="box"><h3><i style="background:#d50005" aria-hidden="true">→</i>Dove potrai lavorare</h3><ul>{% for x in profilo.lavoro %}<li>{{ x | md | safe }}</li>{% endfor %}</ul></div>
+        <div class="box"><h3><i style="background:#0b00b7" aria-hidden="true">+</i>Dove potrai continuare a studiare</h3><p>I percorsi più vicini a questo indirizzo sono:</p><ul>{% for x in profilo.studi %}<li>{{ x | md | safe }}</li>{% endfor %}</ul><p>Ma ricorda: con il diploma puoi iscriverti a <strong>qualsiasi facoltà universitaria</strong>, anche diversa da queste.</p></div>
+      </div>
+    </section>
+
+    <section id="piano">
+      <h2>Piano di studi</h2>
+      {{ pianoStudi({ piano: piano }) }}
+    </section>
+
+    {%- if video %}
+    <section id="video">
+      <h2>Il video</h2>
+      <div class="vbox">
+        {{ svgIcona("play", "vicon") }}
+        <div>
+          <p><b>Guarda il video di {{ breve }}</b><br>Si apre su YouTube in una nuova scheda.</p>
+          <a class="btn y" href="{{ video }}" target="_blank" rel="noopener">▶ Guarda il video</a>
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+  </div>
+</div>
+
+<div class="band soft">
+  <div class="wrap">
+    <nav class="prevnext" aria-label="Altri indirizzi">
+      <a class="btn" href="{{ prev.url | u }}">← {{ prev.data.breve }}</a>
+      <a class="btn" href="{{ '/indirizzi/' | u }}">Tutti gli indirizzi</a>
+      <a class="btn" href="{{ next.url | u }}">{{ next.data.breve }} →</a>
+    </nav>
+  </div>
+</div>

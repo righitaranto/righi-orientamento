@@ -1,0 +1,18 @@
+{% from "icone.njk" import icona %}
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="fcols">
+      {%- for s in site.sedi %}
+      <div><b>{{ s.nome }}</b>{{ s.indirizzo }}<br>Tel. <a href="tel:{{ s.telefono | replace(' ', '') }}">{{ s.telefono }}</a></div>
+      {%- endfor %}
+      <div><b>Segreteria</b>{% for r in site.segreteria %}{{ r }}{% if not loop.last %}<br>{% endif %}{% endfor %}</div>
+      <div><b>Contatti</b><a href="mailto:{{ site.email }}">{{ site.email }}</a><br><a href="{{ site.sito_scuola }}" target="_blank" rel="noopener">{{ site.sito_scuola | replace('https://', '') | replace('/', '') }}</a></div>
+    </div>
+    <div class="fsoc">
+      <a href="{{ site.social.instagram.url }}" target="_blank" rel="noopener">{{ icona("instagram") }}<span>Instagram</span></a>
+      <a href="{{ site.social.facebook.url }}" target="_blank" rel="noopener">{{ icona("facebook") }}<span>Facebook</span></a>
+      <a href="{{ site.news }}" target="_blank" rel="noopener">{{ icona("web") }}<span>News della scuola</span></a>
+    </div>
+    <p class="fnote">{{ site.nome }} · {{ site.citta }} — {{ site.fonti }}</p>
+  </div>
+</footer>

@@ -1,0 +1,19 @@
+# Gruppi di indirizzi. La chiave (q, t, l) è il valore di "gruppo" nei file degli indirizzi.
+q:
+  nome: Percorsi quadriennali
+  durata: 4 anni + ITS
+  colore: '#0b00b7'
+  testo_colore: '#fcf61b'
+  nota: '**Diploma in 4 anni**, laboratori 4.0 e piano di studi **progettato insieme alle imprese e agli ITS Academy** (filiera 4+2). Con i **crediti condivisi** puoi personalizzare il percorso e cambiare indirizzo **senza perdere anni**.'
+t:
+  nome: Istituto tecnico
+  durata: 5 anni
+  colore: '#0000ff'
+  testo_colore: '#fff'
+  nota: 'Sei indirizzi tecnici in **5 anni**: tanta **pratica in laboratorio**, **stage in azienda** e, dopo il diploma, la scelta tra **università, ITS Academy o lavoro**.'
+l:
+  nome: Licei scientifici
+  durata: 5 anni
+  colore: '#d50005'
+  testo_colore: '#fff'
+  nota: Due licei con una **solida base scientifica e umanistica**, pensati per chi vuole proseguire all'**università** (danno accesso a tutte le facoltà).

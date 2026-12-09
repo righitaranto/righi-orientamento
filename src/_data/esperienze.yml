@@ -1,0 +1,31 @@
+# Pagina "Esperienze": attività aperte a tutti gli indirizzi.
+# "icona" è il nome di un'icona definita in src/_includes/icone.njk.
+# "video" è un elenco di id presi da src/_data/videoteca.yml.
+
+attivita:
+  - titolo: Formazione scuola lavoro
+    icona: lavoro
+    testo: Stage e tirocini in aziende in Italia e all'estero, anche con Vestas Blades, Comes e IBM.
+    video: [fsl_storie, fsl_spagna]
+  - titolo: Cisco Networking Academy
+    icona: rete
+    testo: Corsi e certificazioni sulle reti, riconosciuti in tutto il mondo.
+  - titolo: Erasmus+ e certificazioni Cambridge
+    icona: europa
+    testo: Mobilità europea, stage e corsi di lingua all'estero; preparazione a KET, PET e FIRST.
+    video: [erasmus, inter]
+  - titolo: Progetti STEM con l'INFN
+    icona: atomo
+    testo: Scienza e ricerca con l'Istituto Nazionale di Fisica Nucleare, laboratori di IA e cybersecurity.
+
+estero:
+  titolo: "Estate 2027, classi quarte"
+  testo: "**15 giorni all'estero interamente pagati dalla scuola**, tra stage e corsi di lingua (anche spagnolo!), nella seconda metà di giugno e di luglio."
+  mete:
+    - { citta: Copenaghen, tipo: Stage istituti tecnici, dettagli: 60 h · 18 posti }
+    - { citta: Copenaghen, tipo: Stage liceo, dettagli: 60 h · 19 posti }
+    - { citta: Dublino, tipo: English for Work · B2, dettagli: 60 h · 20 posti }
+    - { citta: Dublino, tipo: English for Travel · B1/B2, dettagli: 60 h · 20 posti }
+    - { citta: Madrid, tipo: Vamos Adelante · A2, dettagli: 60 h · 19 posti }
+
+adulti: "Per gli adulti: percorsi di istruzione di II livello (ex corsi serali) con il CPIA, articolazioni Meccanica ed Elettronica."

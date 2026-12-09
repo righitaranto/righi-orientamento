@@ -1,0 +1,41 @@
+---
+layout: layouts/base.njk
+title: Gli indirizzi
+description: Percorsi quadriennali, istituto tecnico e licei scientifici del Righi di Taranto. Apri una scheda per leggere cosa si studia, il profilo d'uscita e il piano di studi.
+permalink: /indirizzi/
+---
+{% from "macros.njk" import card with context %}
+{%- set tutti = collections.indirizzi -%}
+<div class="band page-head">
+  <div class="wrap">
+    <h1>I nostri indirizzi</h1>
+    <p class="lead">Tutti gli indirizzi del Righi permettono di iscriversi a <mark>qualunque corso universitario</mark>. Apri una scheda per leggere descrizione, cosa imparerai, profilo d'uscita e piano di studi.</p>
+  </div>
+</div>
+<section class="band">
+  <div class="wrap">
+    <div class="tabs" role="group" aria-label="Filtra gli indirizzi" data-filter hidden>
+      <button class="tab" data-f="all" aria-pressed="true">Tutti ({{ tutti.length }})</button>
+      {%- for k, g in gruppi %}
+      <button class="tab" data-f="{{ k }}" aria-pressed="false">{{ g.nome }} ({{ (tutti | perGruppo(k)).length }})</button>
+      {%- endfor %}
+    </div>
+    {%- for k, g in gruppi %}
+    <div class="group" id="{{ k }}" data-group="{{ k }}">
+      <div class="ghead"><h2>{{ g.nome }}</h2><span class="pill" style="background:{{ g.colore }};color:{{ g.testo_colore }}">{{ g.durata }}</span></div>
+      <p class="gnote">{{ g.nota | md | safe }}</p>
+      <div class="grid">
+        {%- for item in tutti | perGruppo(k) %}
+        {{ card(item) }}
+        {%- endfor %}
+      </div>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+<section class="band soft">
+  <div class="wrap qt">
+    <div><h2>Non sai quale scegliere?</h2><p class="lead">Il quiz ti aiuta a capire quali strade sono più vicine ai tuoi interessi.</p></div>
+    <a class="btn y big" href="{{ '/quiz/' | u }}">Fai il quiz →</a>
+  </div>
+</section>

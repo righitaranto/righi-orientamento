@@ -1,0 +1,55 @@
+---
+layout: layouts/base.njk
+title: Le sedi
+description: La sede centrale del Righi in Via D'Alò Alfieri e la sede succursale nel quartiere Paolo VI, all'interno del Politecnico di Taranto.
+permalink: /sedi/
+---
+{% from "icone.njk" import icona %}
+{%- set centrale = site.sedi | trova("id", "centrale") -%}
+{%- set succ = site.sedi | trova("id", "succursale") -%}
+<div class="band page-head">
+  <div class="wrap">
+    <h1>Le sedi</h1>
+    <p class="lead">Il Righi ha due sedi a Taranto.</p>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap sede">
+    <div>
+      <h2>{{ centrale.nome }}</h2>
+      <p class="lead">{{ centrale.indirizzo }}</p>
+      <div class="cta">
+        <a class="btn" href="{{ centrale.mappa }}" target="_blank" rel="noopener">{{ icona("mappa", "bi") }} Apri la mappa</a>
+        <a class="btn" href="tel:{{ centrale.telefono | replace(' ', '') }}">Tel. {{ centrale.telefono }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap sede">
+    <div class="gallery" data-gallery>
+      <div class="strip">
+        <figure><img src="{{ 'sede-succursale-ingresso.jpg' | img }}" alt="Ingresso della sede succursale, accanto alla facoltà di Ingegneria" style="object-position:50% 15%"><figcaption>Ingresso della sede, accanto alla facoltà di Ingegneria (© 2024 Google Street View)</figcaption></figure>
+        <figure><img src="{{ 'sede-palestra.jpg' | img }}" alt="La palestra" loading="lazy"><figcaption>La palestra</figcaption></figure>
+        <figure><img src="{{ 'sede-aula-1.jpg' | img }}" alt="Un'aula climatizzata" loading="lazy"><figcaption>Un'aula climatizzata</figcaption></figure>
+        <figure><img src="{{ 'sede-aula-2.jpg' | img }}" alt="Un'aula climatizzata" loading="lazy"><figcaption>Un'aula climatizzata</figcaption></figure>
+        <figure><img src="{{ 'sede-lab-informatica-1.jpg' | img }}" alt="Il laboratorio di informatica" loading="lazy"><figcaption>Il laboratorio di informatica</figcaption></figure>
+        <figure><img src="{{ 'sede-lab-informatica-2.jpg' | img }}" alt="Il laboratorio di informatica" loading="lazy"><figcaption>Il laboratorio di informatica</figcaption></figure>
+      </div>
+      <div class="gnav"><button data-g="-1" aria-label="Foto precedente">‹</button><i data-gcount>1 / 6</i><button data-g="1" aria-label="Foto successiva">›</button></div>
+    </div>
+    <div>
+      <h2>La sede succursale di Paolo VI</h2>
+      <p class="lead">La sede succursale del Righi si trova nel quartiere <b>Paolo VI</b>, in {{ succ.indirizzo | replace(" · 74123 Taranto", "") }}, all'interno della sede del <b>Politecnico di Taranto</b>.</p>
+      <div class="sfact">In questa sede si frequenta <mark>esclusivamente l'indirizzo Informatica e Telecomunicazioni</mark>.</div>
+      <p class="strong">Gli studenti hanno a disposizione:</p>
+      <div class="chips sch"><span>Palestra</span><span>Aule climatizzate</span><span>Laboratorio di informatica</span><span>Wi-Fi</span><span>Bar</span></div>
+      <div class="cta">
+        <a class="btn p" href="{{ '/indirizzi/informatica-telecomunicazioni/' | u }}">Scopri Informatica e Telecomunicazioni</a>
+        <a class="btn" href="{{ succ.mappa }}" target="_blank" rel="noopener">{{ icona("mappa", "bi") }} Apri la mappa</a>
+      </div>
+    </div>
+  </div>
+</section>

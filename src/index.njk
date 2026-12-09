@@ -1,0 +1,113 @@
+---
+layout: layouts/base.njk
+bodyClass: home
+---
+{% from "macros.njk" import videoTile with context %}
+{% from "icone.njk" import icona %}
+{%- set tutti = collections.indirizzi -%}
+{%- set nq = (tutti | perGruppo("q")).length -%}
+{%- set nt = (tutti | perGruppo("t")).length -%}
+{%- set nl = (tutti | perGruppo("l")).length -%}
+
+<div class="band top">
+  <div class="wrap hero">
+    <div>
+      <h1>Scegli la tua <em>strada!</em></h1>
+      <p class="lead">Al Righi trovi <b>{{ tutti.length }} percorsi</b>: robot, computer, aerei, energia, scienze, sport. Tocca un esagono per scoprire cosa si studia e cosa saprai fare. Non sai da dove partire? Fai il quiz!</p>
+      <div class="nums">
+        <a class="num" href="{{ '/indirizzi/#q' | u }}"><b>{{ nq }}</b><span>quadriennali<br>4 anni + ITS</span></a>
+        <a class="num" href="{{ '/indirizzi/#t' | u }}"><b>{{ nt }}</b><span>indirizzi tecnici<br>in 5 anni</span></a>
+        <a class="num" href="{{ '/indirizzi/#l' | u }}"><b>{{ nl }}</b><span>licei<br>scientifici</span></a>
+      </div>
+      <div class="cta">
+        <a class="btn y" href="{{ '/quiz/' | u }}">Fai il quiz: quale strada fa per te?</a>
+        <a class="btn ghost" href="{{ videoteca.presentazione.url }}" target="_blank" rel="noopener">▶ Presentazione del Righi</a>
+      </div>
+      <div class="od" data-openday>
+        <p><b class="odt">Open day</b> {{ site.open_day.descrizione }}, {{ site.open_day.orario }}</p>
+        <div class="odd">
+          {%- for d in site.open_day.date %}
+          <span data-date="{{ d | isoDate }}"><small>{{ d | giorno }}</small><strong>{{ d | gg }}</strong><small>{{ d | mese }}</small></span>
+          {%- endfor %}
+        </div>
+        <a class="od-more" href="{{ '/contatti/' | u }}">Dove e come arrivare →</a>
+      </div>
+    </div>
+    {#- Alveare: un esagono per ogni indirizzo, 3 per riga -#}
+    {%- set righe = ((tutti.length + 2) / 3) | round(0, "floor") -%}
+    {%- set H = (righe - 1) * 0.2474 + 0.3299 -%}
+    <div>
+      <div class="hive" style="aspect-ratio:1/{{ H }}" aria-label="Tutti gli indirizzi del Righi">
+        {%- for item in tutti %}
+        {%- set r = ((loop.index0) / 3) | round(0, "floor") %}{% set c = loop.index0 % 3 -%}
+        {%- set d = item.data -%}
+        <a class="hex{% if d.gruppo == 'q' %} y{% elif d.gruppo == 'l' %} l{% endif %}" href="{{ item.url | u }}" style="left:{{ (14.285 if r % 2 else 0) + c * 28.57 }}%;top:{{ (r * 0.2474 / H * 100) | round(2) }}%;height:{{ (0.3299 / H * 100) | round(2) }}%" title="{{ d.titolo }}">
+          <img src="{{ (d.foto_alveare or d.foto[0]) | img }}" alt="" loading="lazy"><span>{{ d.breve }}</span>
+        </a>
+        {%- endfor %}
+      </div>
+      <div class="hleg"><span><i style="background:#fcf61b"></i>Quadriennali 4 anni</span><span><i style="background:#fff"></i>Tecnico 5 anni</span><span><i style="background:#d50005"></i>Licei</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Tre strade, un solo traguardo</h2>
+    <p class="lead">Tutti gli indirizzi del Righi permettono di iscriversi a <mark>qualunque corso universitario</mark>. Scegli il tipo di percorso che fa per te.</p>
+    <div class="paths">
+      {%- for k, g in gruppi %}
+      <a class="path" href="{{ ('/indirizzi/#' + k) | u }}" style="--gc:{{ g.colore }};--gi:{{ g.testo_colore }}">
+        <span class="path-h"><b>{{ g.nome }}</b><small>{{ g.durata }} · {{ (tutti | perGruppo(k)).length }} indirizzi</small></span>
+        <span class="path-p">{{ g.nota | md | safe }}</span>
+        <span class="go">Vedi gli indirizzi →</span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band quiz-teaser">
+  <div class="wrap qt">
+    <div>
+      <h2>Quale strada fa per te?</h2>
+      <p class="lead">7 domande veloci sui tuoi <mark>interessi</mark>, sul tuo <mark>modo di studiare</mark> e su come immagini il tuo <mark>futuro</mark>. Alla fine scopri il tuo profilo e le strade più vicine a te.</p>
+    </div>
+    <a class="btn y big" href="{{ '/quiz/' | u }}">Inizia il quiz →</a>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="vhead"><div><h2>Guarda i video</h2><p class="lead">Laboratori, progetti e viaggi raccontati dai nostri studenti.</p></div><a class="btn" href="{{ '/video/' | u }}">Tutti i video →</a></div>
+    <div class="vgrid">
+      {{ videoTile(videoteca.presentazione.id, videoteca.presentazione.titolo, videoteca.presentazione.url, videoteca.presentazione.foto) }}
+      {%- for item in (tutti | conVideo).slice(0, 3) %}
+      {{ videoTile(item.page.fileSlug, item.data.breve, item.data.video, item.data.foto[0]) }}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <h2>Lungo la strada</h2>
+    <p class="lead">Esperienze per tutti, qualunque indirizzo tu scelga.</p>
+    <div class="along">
+      {%- for a in esperienze.attivita %}
+      <a class="al" href="{{ '/esperienze/' | u }}">{{ icona(a.icona) }}<h3>{{ a.titolo }}</h3><p>{{ a.testo }}</p></a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="band news">
+  <div class="wrap nwrap">
+    <a class="nbig" href="{{ site.news }}" target="_blank" rel="noopener"><span><h2>Le ultime notizie del Righi</h2><p>Progetti, premi, gite, laboratori e novità sull'orientamento, aggiornati dalla scuola.</p></span><span class="nbtn">Leggi le news ↗</span></a>
+    <div class="nside">
+      <a class="nlink" href="{{ site.social.instagram.url }}" target="_blank" rel="noopener">{{ icona("instagram") }}<span>Seguici su Instagram<small>{{ site.social.instagram.nome }}</small></span></a>
+      <a class="nlink" href="{{ site.social.facebook.url }}" target="_blank" rel="noopener">{{ icona("facebook") }}<span>Seguici su Facebook<small>{{ site.social.facebook.nome }}</small></span></a>
+      <a class="nlink" href="{{ site.sito_scuola }}" target="_blank" rel="noopener">{{ icona("web") }}<span>Sito della scuola<small>{{ site.sito_scuola | replace('https://', '') | replace('/', '') }}</small></span></a>
+    </div>
+  </div>
+</section>

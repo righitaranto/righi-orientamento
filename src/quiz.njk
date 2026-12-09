@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+title: Quale strada fa per te?
+description: Un quiz di 7 domande su interessi, modo di studiare e futuro per scoprire gli indirizzi del Righi più vicini a te.
+permalink: /quiz/
+bodyClass: quiz-page
+---
+<section class="band quiz">
+  <div class="wrap">
+    <h1>Quale strada fa per te?</h1>
+    <p class="lead">7 domande veloci sui tuoi <mark>interessi</mark>, sul tuo <mark>modo di studiare</mark> e su come immagini il tuo <mark>futuro</mark>. Alla fine scopri il tuo profilo e le strade più vicine a te.</p>
+    <div class="qwrap">
+      <div class="qbox" id="qbox" aria-live="polite">
+        <noscript><p>Per fare il quiz serve JavaScript. Puoi comunque <a href="{{ '/indirizzi/' | u }}">esplorare tutti gli indirizzi</a>.</p></noscript>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="{{ '/assets/js/quiz-data.js' | u }}" defer></script>
+<script src="{{ '/assets/js/quiz.js' | u }}" defer></script>

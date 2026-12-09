@@ -1,0 +1,48 @@
+# Dati generali del sito: modificali qui e si aggiornano su tutte le pagine.
+nome: I.I.S.S. «Augusto Righi»
+nome_breve: Righi
+citta: Taranto
+anno_orientamento: 2027/28
+titolo: Scegli la tua strada
+descrizione: Orientamento all'I.I.S.S. «Augusto Righi» di Taranto. Percorsi quadriennali, istituto tecnico e licei scientifici, quiz per scegliere, video, esperienze e open day.
+lingua: it
+
+sito_scuola: https://www.righitaranto.edu.it/
+news: https://www.righitaranto.edu.it/novita/
+email: tais038003@istruzione.it
+social:
+  instagram:
+    url: https://www.instagram.com/iissaugustorighi_taranto/
+    nome: "@iissaugustorighi_taranto"
+  facebook:
+    url: https://www.facebook.com/righi.taranto/
+    nome: IISS Augusto Righi · Taranto
+
+sedi:
+  - id: centrale
+    nome: Sede centrale
+    indirizzo: Via D'Alò Alfieri, 51 · 74121 Taranto
+    telefono: 099 4791011
+    mappa: https://www.google.com/maps/search/?api=1&query=Via+D%27Al%C3%B2+Alfieri+51+Taranto
+  - id: succursale
+    nome: Sede succursale
+    indirizzo: Viale del Turismo, 8 · 74123 Taranto
+    telefono: 099 4733239
+    mappa: https://www.google.com/maps/search/?api=1&query=Viale+del+Turismo+8+Taranto
+
+segreteria:
+  - Lun–ven 10.30–12.00
+  - Mar e mer anche 15.15–16.45
+
+# Open day: le date passate vengono nascoste automaticamente nel browser.
+open_day:
+  orario: ore 9.30–12.30
+  descrizione: tutte le domeniche
+  date:
+    - 2026-12-13
+    - 2027-01-10
+    - 2027-01-17
+    - 2027-01-24
+    - 2027-01-31
+
+fonti: Testi e foto dalla brochure 2026/27 e dalla presentazione "Scegli la tua strada". Piani di studio dei tecnici secondo il DM 29/2026.

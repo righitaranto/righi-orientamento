@@ -1,0 +1,33 @@
+---
+layout: layouts/base.njk
+title: Video
+description: Laboratori, progetti e viaggi del Righi di Taranto raccontati dai nostri studenti.
+permalink: /video/
+---
+{% from "macros.njk" import videoTile with context %}
+{%- set tutti = collections.indirizzi | conVideo -%}
+<div class="band page-head">
+  <div class="wrap">
+    <h1>Guarda i video</h1>
+    <p class="lead">Laboratori, progetti e viaggi raccontati dai nostri studenti. Tocca un video per aprirlo su YouTube.</p>
+  </div>
+</div>
+<section class="band">
+  <div class="wrap">
+    <div class="vgrid big">
+      {{ videoTile(videoteca.presentazione.id, videoteca.presentazione.titolo, videoteca.presentazione.url, videoteca.presentazione.foto) }}
+    </div>
+    <h2 class="vsec">Gli indirizzi</h2>
+    <div class="vgrid">
+      {%- for item in tutti %}
+      {{ videoTile(item.page.fileSlug, item.data.breve, item.data.video, item.data.foto[0]) }}
+      {%- endfor %}
+    </div>
+    <h2 class="vsec">Esperienze e progetti</h2>
+    <div class="vgrid">
+      {%- for v in videoteca.altri %}
+      {{ videoTile(v.id, v.titolo, v.url, v.foto) }}
+      {%- endfor %}
+    </div>
+  </div>
+</section>

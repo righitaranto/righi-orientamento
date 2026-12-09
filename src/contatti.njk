@@ -1,0 +1,55 @@
+---
+layout: layouts/base.njk
+title: Open day e contatti
+description: Le date dell'open day del Righi di Taranto, gli indirizzi delle sedi, gli orari della segreteria e i contatti.
+permalink: /contatti/
+---
+{% from "icone.njk" import icona %}
+<div class="band goal">
+  <div class="wrap">
+    <h1>Vieni a trovarci all'open day</h1>
+    <p class="lead">{{ site.open_day.descrizione | capitalize }}, {{ site.open_day.orario }}: visita i laboratori, conosci i docenti e fai tutte le domande che vuoi.</p>
+    <ul class="odlist" data-openday>
+      {%- for d in site.open_day.date %}
+      <li data-date="{{ d | isoDate }}"><span class="odd-day"><small>{{ d | giorno }}</small><strong>{{ d | gg }}</strong><small>{{ d | mese }}</small></span><span>{{ d | dataLunga | capitalize }}<br><small>{{ site.open_day.orario }}</small></span></li>
+      {%- endfor %}
+    </ul>
+    <p class="od-none" hidden>Le date dei prossimi open day saranno pubblicate presto: segui le <a href="{{ site.news }}" target="_blank" rel="noopener">news della scuola</a>.</p>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Traguardo: università, ITS Academy o lavoro</h2>
+    <p class="lead">Per qualsiasi informazione sulle iscrizioni, contatta la segreteria o passa a trovarci.</p>
+    <div class="ccols">
+      {%- for s in site.sedi %}
+      <div class="ccard">
+        <h3>{{ s.nome }}</h3>
+        <p>{{ s.indirizzo }}<br>Tel. <a href="tel:{{ s.telefono | replace(' ', '') }}">{{ s.telefono }}</a></p>
+        <a class="btn" href="{{ s.mappa }}" target="_blank" rel="noopener">{{ icona("mappa", "bi") }} Apri la mappa</a>
+      </div>
+      {%- endfor %}
+      <div class="ccard">
+        <h3>Segreteria</h3>
+        <p>{% for r in site.segreteria %}{{ r }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>
+      </div>
+      <div class="ccard">
+        <h3>Scrivici</h3>
+        <p><a href="mailto:{{ site.email }}">{{ site.email }}</a><br><a href="{{ site.sito_scuola }}" target="_blank" rel="noopener">{{ site.sito_scuola | replace('https://', '') | replace('/', '') }}</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band soft">
+  <div class="wrap">
+    <h2>Resta aggiornato sul Righi</h2>
+    <p class="lead">Notizie, eventi, open day e tutto quello che succede a scuola.</p>
+    <div class="nside row">
+      <a class="nlink" href="{{ site.news }}" target="_blank" rel="noopener">{{ icona("web") }}<span>Le news della scuola<small>Progetti, premi, gite e laboratori</small></span></a>
+      <a class="nlink" href="{{ site.social.instagram.url }}" target="_blank" rel="noopener">{{ icona("instagram") }}<span>Instagram<small>{{ site.social.instagram.nome }}</small></span></a>
+      <a class="nlink" href="{{ site.social.facebook.url }}" target="_blank" rel="noopener">{{ icona("facebook") }}<span>Facebook<small>{{ site.social.facebook.nome }}</small></span></a>
+    </div>
+  </div>
+</section>

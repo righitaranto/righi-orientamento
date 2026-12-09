@@ -1,0 +1,7 @@
+# Voci del menu principale. Per aggiungere una pagina al menu, aggiungi una riga.
+- { titolo: Indirizzi, url: /indirizzi/ }
+- { titolo: Quiz, url: /quiz/ }
+- { titolo: Video, url: /video/ }
+- { titolo: Esperienze, url: /esperienze/ }
+- { titolo: Sedi, url: /sedi/ }
+- { titolo: Open day e contatti, url: /contatti/ }

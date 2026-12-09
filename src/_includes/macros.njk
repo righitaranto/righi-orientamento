@@ -1,0 +1,92 @@
+{# Pezzi riutilizzabili. Importali con: {% from "macros.njk" import card, pill with context %} #}
+{% from "icone.njk" import icona %}
+
+{# Etichetta colorata del gruppo (quadriennali, tecnico, licei) #}
+{% macro pill(g) -%}
+{%- set G = gruppi[g] -%}
+<span class="pill" style="background:{{ G.colore }};color:{{ G.testo_colore }}">{{ G.nome }} · {{ G.durata }}</span>
+{%- endmacro %}
+
+{# Foto di copertina di un indirizzo #}
+{% macro copertina(d, cls="ph") -%}
+{%- if d.foto and d.foto.length -%}
+<img class="{{ cls }}" src="{{ d.foto[0] | img }}" alt="" loading="lazy">
+{%- else -%}
+<div class="art {{ cls }}">{{ icona(d.icona or "ai") }}</div>
+{%- endif -%}
+{%- endmacro %}
+
+{# Scheda di un indirizzo nella griglia #}
+{% macro card(item) -%}
+{%- set d = item.data -%}
+<a class="card" href="{{ item.url | u }}">
+  {{ copertina(d) }}
+  {%- if d.gruppo == "q" %}<span class="badge" style="background:#0b00b7;color:#fcf61b">Novità · 4 anni</span>
+  {%- elif d.etichetta %}<span class="badge" style="background:#fff;color:#14142b">{{ d.etichetta }}</span>{% endif %}
+  {%- if d.video %}<span class="vbtn">▶ Video</span>{% endif %}
+  <span class="in">
+    <span class="card-t">{{ d.titolo }}</span>
+    <span class="card-p">{{ d.slogan }}</span>
+    <span class="tags">{% for t in d.tag.slice(0, 3) %}<span>{{ t }}</span>{% endfor %}</span>
+    <span class="go">Scopri l'indirizzo →</span>
+  </span>
+</a>
+{%- endmacro %}
+
+{# Riquadro di un video con foto e link #}
+{% macro videoTile(id, titolo, url, foto) -%}
+<div class="vtile">
+  <a href="{{ url }}" target="_blank" rel="noopener">
+    <img src="{{ foto | img }}" alt="" loading="lazy"><i aria-hidden="true"></i><b>{{ titolo }}</b>
+    <span class="sr">(si apre YouTube in una nuova scheda)</span>
+  </a>
+</div>
+{%- endmacro %}
+
+{# Tabella del piano di studi #}
+{% macro cella(v) %}<td class="n">{{ v if v else "–" }}</td>{% endmacro %}
+
+{% macro piano(d) -%}
+{%- set p = d.piano -%}
+{%- if p.tipo == "quadriennale" -%}
+<p>Il piano di studi è <strong>progettato insieme alle imprese e all'ITS Academy</strong>: oltre alle materie di base (italiano, inglese, matematica, storia, scienze, scienze motorie) studierai queste <strong>aree di indirizzo</strong>, con tanto laboratorio e stage in azienda.</p>
+<div class="chips">{% for t in p.temi %}<span>{{ t }}</span>{% endfor %}</div>
+<p class="note">Diploma in 4 anni, poi 2 anni di specializzazione all'ITS Academy (filiera 4+2). Il quadro orario completo è sul <a href="{{ site.sito_scuola }}" target="_blank" rel="noopener">sito della scuola</a>.</p>
+
+{%- elif p.tipo == "liceo" -%}
+{%- set L = piani.licei[p.quadro] -%}
+<p>Ore alla settimana per anno. Le righe evidenziate sono le materie che caratterizzano questo liceo.</p>
+<div class="scroll"><table class="pt">
+  <thead><tr><th scope="col">Materia</th><th class="n" scope="col">1°</th><th class="n" scope="col">2°</th><th class="n" scope="col">3°</th><th class="n" scope="col">4°</th><th class="n" scope="col">5°</th></tr></thead>
+  <tbody>
+  {%- for r in L.materie %}
+    <tr{% if r[0] in L.caratterizzanti %} class="k"{% endif %}><td>{{ r[0] }}</td>{% for i in range(1, 6) %}{{ cella(r[i]) }}{% endfor %}</tr>
+  {%- endfor %}
+    <tr class="tot"><td>Totale ore settimanali</td>{% for i in range(1, 6) %}{{ cella(L.materie | somma(i)) }}{% endfor %}</tr>
+  </tbody>
+</table></div>
+<p class="note">{{ L.fonte }}</p>
+
+{%- else -%}
+{%- set T = piani.tecnici[p.quadro] -%}
+{%- set B = piani.tecnici[T.biennio_come].biennio if T.biennio_come else T.biennio -%}
+{%- set t1 = (piani.generale | somma(1)) + (B | somma(1)) -%}
+{%- set t2 = (piani.generale | somma(2)) + (B | somma(2)) -%}
+<h3 class="h-sub">Primo biennio · nuovo ordinamento</h3>
+<p>Le classi prime seguono la <strong>riforma degli istituti tecnici</strong> (DM 29/2026): {{ t1 }} ore a settimana, con <strong>scienze sperimentali</strong> unite in una sola materia e le prime <strong>materie di indirizzo</strong> (evidenziate) già dal 1° anno.</p>
+<div class="scroll"><table class="pt">
+  <thead><tr><th scope="col">Materia</th><th class="n" scope="col">1°</th><th class="n" scope="col">2°</th></tr></thead>
+  <tbody>
+    <tr class="sec"><td colspan="3">Area generale, uguale per tutti i tecnici</td></tr>
+    {%- for r in piani.generale %}<tr><td>{{ r[0] }}</td>{{ cella(r[1]) }}{{ cella(r[2]) }}</tr>{% endfor %}
+    <tr class="sec"><td colspan="3">Area di indirizzo</td></tr>
+    {%- for r in B %}<tr{% if not ("Quota" in r[0]) %} class="k"{% endif %}><td>{{ r[0] }}</td>{{ cella(r[1]) }}{{ cella(r[2]) }}</tr>{% endfor %}
+    <tr class="tot"><td>Totale ore settimanali</td>{{ cella(t1) }}{{ cella(t2) }}</tr>
+  </tbody>
+</table></div>
+<h3 class="h-sub">Dal 3° al 5° anno</h3>
+<p>Continuano italiano, inglese, matematica, storia e scienze motorie; crescono le ore di laboratorio e di stage. {{ T.titolo_triennio or "Materie di indirizzo del triennio" }}:</p>
+<div class="chips">{% for t in (p.temi or T.triennio) %}<span>{{ t }}</span>{% endfor %}</div>
+<p class="note">Biennio: quadro nazionale DM 29/2026 (la "quota a disposizione" è decisa dal Righi). Il triennio del nuovo ordinamento parte nel 2028/29: nomi e ore definitivi saranno confermati dai quadri ministeriali e dal PTOF della scuola.</p>
+{%- endif -%}
+{%- endmacro %}

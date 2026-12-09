@@ -1,0 +1,48 @@
+---
+layout: layouts/base.njk
+title: Esperienze
+description: Formazione scuola lavoro, Cisco Networking Academy, Erasmus+, certificazioni Cambridge, progetti STEM con l'INFN e soggiorni all'estero pagati dalla scuola.
+permalink: /esperienze/
+---
+{% from "icone.njk" import icona %}
+<div class="band page-head">
+  <div class="wrap">
+    <h1>Lungo la strada</h1>
+    <p class="lead">Esperienze per tutti, qualunque indirizzo tu scelga.</p>
+  </div>
+</div>
+<section class="band">
+  <div class="wrap">
+    <div class="along">
+      {%- for a in esperienze.attivita %}
+      <div class="al">
+        {{ icona(a.icona) }}
+        <h2>{{ a.titolo }}</h2>
+        <p>{{ a.testo }}</p>
+        {%- if a.video %}
+        <div class="chips-btn">
+          {%- for id in a.video %}{% set v = videoteca.altri | trova("id", id) %}{% if v %}<a class="btn" href="{{ v.url }}" target="_blank" rel="noopener">▶ {{ v.titolo }}</a>{% endif %}{% endfor %}
+        </div>
+        {%- endif %}
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+<section class="band soft">
+  <div class="wrap">
+    <h2>{{ esperienze.estero.titolo }}</h2>
+    <p class="lead">{{ esperienze.estero.testo | md | safe }}</p>
+    <div class="xg">
+      {%- for m in esperienze.estero.mete %}
+      <div class="xt"><b>{{ m.citta }}</b><span>{{ m.tipo }}</span><small>{{ m.dettagli }}</small></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <h2>Per gli adulti</h2>
+    <p class="lead">{{ esperienze.adulti }}</p>
+  </div>
+</section>

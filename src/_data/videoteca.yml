@@ -1,0 +1,28 @@
+# Video mostrati nella pagina "Video".
+# I video degli indirizzi si aggiungono da soli (campo "video" nei file in src/indirizzi/).
+# Qui ci sono gli altri video. "id" serve per richiamarli da altre pagine.
+# "foto" è il nome di un file in src/assets/img/.
+
+presentazione:
+  id: generale
+  titolo: Presentazione del Righi
+  url: https://www.youtube.com/watch?v=GbEanQruiJg
+  foto: robot-nao.jpg
+
+altri:
+  - id: fsl_storie
+    titolo: Storie di alternanza scuola lavoro
+    url: https://www.youtube.com/watch?v=Du50DLjcCec
+    foto: realta-virtuale.jpg
+  - id: fsl_spagna
+    titolo: FSL in Spagna
+    url: https://www.youtube.com/watch?v=ibCm7wYEd0I
+    foto: simulatore.jpg
+  - id: erasmus
+    titolo: Erasmus+ Aeronautica
+    url: https://www.youtube.com/watch?v=KP2wfL_jWR4
+    foto: costruzione-aereo.jpg
+  - id: inter
+    titolo: Internazionalizzazione
+    url: http://qr.porfido.rocks/internazionalizzazione
+    foto: vr-anatomia.jpg
